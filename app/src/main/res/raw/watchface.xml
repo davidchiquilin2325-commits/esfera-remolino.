@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFace width="450" height="450">
+  <Metadata key="CLOCK_TYPE" value="ANALOG"/>
+  <Metadata key="PREVIEW_TIME" value="10:08:32"/>
+  <UserConfigurations>
+    <ColorConfiguration id="colorTema" displayName="cfg_color" defaultValue="0">
+      <ColorOption id="0" displayName="color_lavanda" colors="#FFC9C5F5 #FFE9EED8 #FFB9A6FF #FFC04DFF"/>
+      <ColorOption id="1" displayName="color_menta" colors="#FFB8F0DC #FFF2F5E8 #FF6FE3B8 #FF16C79A"/>
+      <ColorOption id="2" displayName="color_coral" colors="#FFFFC9B8 #FFFFF1E6 #FFFF9A7A #FFFF5A4E"/>
+      <ColorOption id="3" displayName="color_ambar" colors="#FFFFE2A8 #FFFFF7E6 #FFFFC857 #FFFF9F1C"/>
+      <ColorOption id="4" displayName="color_hielo" colors="#FFBFE3FF #FFEAF6FF #FF7CC4FF #FF2F8CFF"/>
+      <ColorOption id="5" displayName="color_rosa" colors="#FFF5C6E6 #FFFFF0F8 #FFF08CD0 #FFE0409F"/>
+      <ColorOption id="6" displayName="color_blanco" colors="#FFD9D9D9 #FFFFFFFF #FFBDBDBD #FFFF3B30"/>
+    </ColorConfiguration>
+    <ListConfiguration id="patron" displayName="cfg_patron" defaultValue="0">
+      <ListOption id="0" displayName="patron_remolino"/>
+      <ListOption id="1" displayName="patron_rayos"/>
+      <ListOption id="2" displayName="patron_ninguno"/>
+    </ListConfiguration>
+    <ListConfiguration id="manecillas" displayName="cfg_manecillas" defaultValue="0">
+      <ListOption id="0" displayName="mano_capsula"/>
+      <ListOption id="1" displayName="mano_solida"/>
+      <ListOption id="2" displayName="mano_fina"/>
+    </ListConfiguration>
+    <BooleanConfiguration id="segundero" displayName="cfg_segundero" defaultValue="TRUE"/>
+  </UserConfigurations>
+  <Scene backgroundColor="#FF000000">
+    <ListConfiguration id="patron">
+      <ListOption id="0">
+        <Group name="fondo1" x="0" y="0" width="450" height="450">
+          <Variant mode="AMBIENT" target="alpha" value="60"/>
+          <PartImage x="0" y="0" width="450" height="450" tintColor="[CONFIGURATION.colorTema.0]"><Image resource="patron_remolino"/></PartImage>
+        </Group>
+      </ListOption>
+      <ListOption id="1">
+        <Group name="fondo2" x="0" y="0" width="450" height="450">
+          <Variant mode="AMBIENT" target="alpha" value="60"/>
+          <PartImage x="0" y="0" width="450" height="450" tintColor="[CONFIGURATION.colorTema.0]"><Image resource="patron_rayos"/></PartImage>
+        </Group>
+      </ListOption>
+      <ListOption id="2">
+        <Group name="vacio" x="0" y="0" width="1" height="1"/>
+      </ListOption>
+    </ListConfiguration>
+    <ComplicationSlot slotId="0" displayName="widget_superior" x="177" y="64" width="96" height="96"
+        supportedTypes="SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY" isCustomizable="TRUE">
+      <DefaultProviderPolicy defaultSystemProvider="DAY_AND_DATE" defaultSystemProviderType="SHORT_TEXT"/>
+      <BoundingOval x="0" y="0" width="96" height="96"/>
+      <Complication type="SHORT_TEXT">
+        <Group name="st" x="0" y="0" width="96" height="96">
+          <PartDraw x="0" y="0" width="96" height="96"><Ellipse x="13" y="13" width="70" height="70"><Fill color="#FF0E0B16"/></Ellipse></PartDraw><PartImage x="0" y="0" width="96" height="96" tintColor="[CONFIGURATION.colorTema.3]"><Image resource="fondo_widget"/></PartImage>
+          <PartImage x="36" y="22" width="24" height="24" tintColor="#FFFFFFFF"><Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/></PartImage>
+          <PartText x="8" y="46" width="80" height="28">
+            <Text align="CENTER" ellipsis="TRUE"><Font family="SYNC_TO_DEVICE" size="20" color="#FFFFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font></Text>
+          </PartText>
+        </Group>
+      </Complication>
+      <Complication type="RANGED_VALUE">
+        <Group name="rv" x="0" y="0" width="96" height="96">
+          <PartDraw x="0" y="0" width="96" height="96"><Ellipse x="13" y="13" width="70" height="70"><Fill color="#FF0E0B16"/></Ellipse></PartDraw><PartImage x="0" y="0" width="96" height="96" tintColor="[CONFIGURATION.colorTema.3]"><Image resource="fondo_widget"/></PartImage>
+          <PartDraw x="0" y="0" width="96" height="96">
+            <Arc centerX="48" centerY="48" width="66" height="66" startAngle="0" endAngle="360"><Stroke color="#33FFFFFF" thickness="4"/></Arc>
+            <Arc centerX="48" centerY="48" width="66" height="66" startAngle="0" endAngle="0">
+              <Transform target="endAngle" value="clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / max([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN], 1) * 360, 0, 360)"/>
+              <Stroke color="[CONFIGURATION.colorTema.3]" thickness="4" cap="ROUND"/>
+            </Arc>
+          </PartDraw>
+          <PartImage x="38" y="24" width="20" height="20" tintColor="#FFFFFFFF"><Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/></PartImage>
+          <PartText x="8" y="44" width="80" height="25">
+            <Text align="CENTER" ellipsis="TRUE"><Font family="SYNC_TO_DEVICE" size="17" color="#FFFFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font></Text>
+          </PartText>
+        </Group>
+      </Complication>
+      <Complication type="MONOCHROMATIC_IMAGE">
+        <Group name="mi" x="0" y="0" width="96" height="96">
+          <PartDraw x="0" y="0" width="96" height="96"><Ellipse x="13" y="13" width="70" height="70"><Fill color="#FF0E0B16"/></Ellipse></PartDraw><PartImage x="0" y="0" width="96" height="96" tintColor="[CONFIGURATION.colorTema.3]"><Image resource="fondo_widget"/></PartImage>
+          <PartImage x="30" y="30" width="36" height="36" tintColor="#FFFFFFFF"><Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/></PartImage>
+        </Group>
+      </Complication>
+      <Complication type="SMALL_IMAGE">
+        <Group name="si" x="0" y="0" width="96" height="96">
+          <PartDraw x="0" y="0" width="96" height="96"><Ellipse x="13" y="13" width="70" height="70"><Fill color="#FF0E0B16"/></Ellipse></PartDraw><PartImage x="0" y="0" width="96" height="96" tintColor="[CONFIGURATION.colorTema.3]"><Image resource="fondo_widget"/></PartImage>
+          <PartImage x="26" y="26" width="44" height="44"><Image resource="[COMPLICATION.SMALL_IMAGE]"/></PartImage>
+        </Group>
+      </Complication>
+      <Complication type="EMPTY"/>
+    </ComplicationSlot>
+    <ComplicationSlot slotId="1" displayName="widget_inferior" x="177" y="290" width="96" height="96"
+        supportedTypes="SHORT_TEXT RANGED_VALUE MONOCHROMATIC_IMAGE SMALL_IMAGE EMPTY" isCustomizable="TRUE">
+      <DefaultProviderPolicy defaultSystemProvider="STEP_COUNT" defaultSystemProviderType="SHORT_TEXT"/>
+      <BoundingOval x="0" y="0" width="96" height="96"/>
+      <Complication type="SHORT_TEXT">
+        <Group name="st" x="0" y="0" width="96" height="96">
+          <PartDraw x="0" y="0" width="96" height="96"><Ellipse x="13" y="13" width="70" height="70"><Fill color="#FF0E0B16"/></Ellipse></PartDraw><PartImage x="0" y="0" width="96" height="96" tintColor="[CONFIGURATION.colorTema.3]"><Image resource="fondo_widget"/></PartImage>
+          <PartImage x="36" y="22" width="24" height="24" tintColor="#FFFFFFFF"><Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/></PartImage>
+          <PartText x="8" y="46" width="80" height="28">
+            <Text align="CENTER" ellipsis="TRUE"><Font family="SYNC_TO_DEVICE" size="20" color="#FFFFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font></Text>
+          </PartText>
+        </Group>
+      </Complication>
+      <Complication type="RANGED_VALUE">
+        <Group name="rv" x="0" y="0" width="96" height="96">
+          <PartDraw x="0" y="0" width="96" height="96"><Ellipse x="13" y="13" width="70" height="70"><Fill color="#FF0E0B16"/></Ellipse></PartDraw><PartImage x="0" y="0" width="96" height="96" tintColor="[CONFIGURATION.colorTema.3]"><Image resource="fondo_widget"/></PartImage>
+          <PartDraw x="0" y="0" width="96" height="96">
+            <Arc centerX="48" centerY="48" width="66" height="66" startAngle="0" endAngle="360"><Stroke color="#33FFFFFF" thickness="4"/></Arc>
+            <Arc centerX="48" centerY="48" width="66" height="66" startAngle="0" endAngle="0">
+              <Transform target="endAngle" value="clamp(([COMPLICATION.RANGED_VALUE_VALUE] - [COMPLICATION.RANGED_VALUE_MIN]) / max([COMPLICATION.RANGED_VALUE_MAX] - [COMPLICATION.RANGED_VALUE_MIN], 1) * 360, 0, 360)"/>
+              <Stroke color="[CONFIGURATION.colorTema.3]" thickness="4" cap="ROUND"/>
+            </Arc>
+          </PartDraw>
+          <PartImage x="38" y="24" width="20" height="20" tintColor="#FFFFFFFF"><Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/></PartImage>
+          <PartText x="8" y="44" width="80" height="25">
+            <Text align="CENTER" ellipsis="TRUE"><Font family="SYNC_TO_DEVICE" size="17" color="#FFFFFFFF"><Template>%s<Parameter expression="[COMPLICATION.TEXT]"/></Template></Font></Text>
+          </PartText>
+        </Group>
+      </Complication>
+      <Complication type="MONOCHROMATIC_IMAGE">
+        <Group name="mi" x="0" y="0" width="96" height="96">
+          <PartDraw x="0" y="0" width="96" height="96"><Ellipse x="13" y="13" width="70" height="70"><Fill color="#FF0E0B16"/></Ellipse></PartDraw><PartImage x="0" y="0" width="96" height="96" tintColor="[CONFIGURATION.colorTema.3]"><Image resource="fondo_widget"/></PartImage>
+          <PartImage x="30" y="30" width="36" height="36" tintColor="#FFFFFFFF"><Image resource="[COMPLICATION.MONOCHROMATIC_IMAGE]"/></PartImage>
+        </Group>
+      </Complication>
+      <Complication type="SMALL_IMAGE">
+        <Group name="si" x="0" y="0" width="96" height="96">
+          <PartDraw x="0" y="0" width="96" height="96"><Ellipse x="13" y="13" width="70" height="70"><Fill color="#FF0E0B16"/></Ellipse></PartDraw><PartImage x="0" y="0" width="96" height="96" tintColor="[CONFIGURATION.colorTema.3]"><Image resource="fondo_widget"/></PartImage>
+          <PartImage x="26" y="26" width="44" height="44"><Image resource="[COMPLICATION.SMALL_IMAGE]"/></PartImage>
+        </Group>
+      </Complication>
+      <Complication type="EMPTY"/>
+    </ComplicationSlot>
+    <ListConfiguration id="manecillas">
+      <ListOption id="0">
+      <AnalogClock x="0" y="0" width="450" height="450">
+        <HourHand resource="hora_capsula" x="213" y="97" width="24" height="128" pivotX="0.5" pivotY="1.0" tintColor="[CONFIGURATION.colorTema.1]"/>
+        <MinuteHand resource="minuto_capsula" x="215" y="25" width="20" height="200" pivotX="0.5" pivotY="1.0" tintColor="[CONFIGURATION.colorTema.2]"/>
+      </AnalogClock>
+      </ListOption>
+      <ListOption id="1">
+      <AnalogClock x="0" y="0" width="450" height="450">
+        <HourHand resource="hora_solida" x="213" y="97" width="24" height="128" pivotX="0.5" pivotY="1.0" tintColor="[CONFIGURATION.colorTema.1]"/>
+        <MinuteHand resource="minuto_solida" x="215" y="25" width="20" height="200" pivotX="0.5" pivotY="1.0" tintColor="[CONFIGURATION.colorTema.2]"/>
+      </AnalogClock>
+      </ListOption>
+      <ListOption id="2">
+      <AnalogClock x="0" y="0" width="450" height="450">
+        <HourHand resource="hora_fina" x="213" y="97" width="24" height="128" pivotX="0.5" pivotY="1.0" tintColor="[CONFIGURATION.colorTema.1]"/>
+        <MinuteHand resource="minuto_fina" x="215" y="25" width="20" height="200" pivotX="0.5" pivotY="1.0" tintColor="[CONFIGURATION.colorTema.2]"/>
+      </AnalogClock>
+      </ListOption>
+    </ListConfiguration>
+    <BooleanConfiguration id="segundero">
+      <BooleanOption id="TRUE">
+        <Group name="seg" x="0" y="0" width="450" height="450">
+          <Variant mode="AMBIENT" target="alpha" value="0"/>
+          <AnalogClock x="0" y="0" width="450" height="450">
+            <SecondHand resource="segundero" x="217" y="20" width="16" height="250" pivotX="0.5" pivotY="0.82" tintColor="[CONFIGURATION.colorTema.3]">
+              <Sweep frequency="SYNC_TO_DEVICE"/>
+            </SecondHand>
+          </AnalogClock>
+        </Group>
+      </BooleanOption>
+    </BooleanConfiguration>
+  </Scene>
+</WatchFace>

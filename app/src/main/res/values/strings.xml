@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Esfera Remolino</string>
+    <string name="cfg_color">Color</string>
+    <string name="color_lavanda">Lavanda</string>
+    <string name="color_menta">Menta</string>
+    <string name="color_coral">Coral</string>
+    <string name="color_ambar">Ámbar</string>
+    <string name="color_hielo">Hielo</string>
+    <string name="color_rosa">Rosa</string>
+    <string name="color_blanco">Blanco y rojo</string>
+    <string name="cfg_patron">Fondo</string>
+    <string name="patron_remolino">Remolino</string>
+    <string name="patron_rayos">Rayos</string>
+    <string name="patron_ninguno">Negro liso</string>
+    <string name="cfg_manecillas">Manecillas</string>
+    <string name="mano_capsula">Cápsula</string>
+    <string name="mano_solida">Sólidas</string>
+    <string name="mano_fina">Finas</string>
+    <string name="cfg_segundero">Segundero</string>
+    <string name="widget_superior">Widget superior</string>
+    <string name="widget_inferior">Widget inferior</string>
+</resources>
